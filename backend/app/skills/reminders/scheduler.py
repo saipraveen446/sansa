@@ -55,6 +55,13 @@ async def dispatch_alerts(bot) -> None:
                 await send_telegram(f"✅ Todo due: <b>{html_escape(todo.title)}</b>", todo.telegram_user_id)
             await mark_todo_notified(session, todo.id)
 
+    from app.skills.habits.notify import dispatch_habit_nudges
+
+    try:
+        await dispatch_habit_nudges()
+    except Exception:
+        logger.exception("Habit nudges failed")
+
 
 async def run_alert_loop(get_bot) -> None:
     bind_bot(get_bot)

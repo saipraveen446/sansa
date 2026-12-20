@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { fetchHealth, fetchSkills } from "./api";
 import ExpenseDashboard from "./skills/ExpenseDashboard";
+import HabitsDashboard from "./skills/HabitsDashboard";
 import NewsDashboard from "./skills/NewsDashboard";
 import RemindersDashboard from "./skills/RemindersDashboard";
 import TodoDashboard from "./skills/TodoDashboard";
@@ -9,6 +10,7 @@ const SKILL_META = {
   expense_tracking: { icon: "💰", label: "Expenses" },
   reminders: { icon: "⏰", label: "Reminders" },
   todo: { icon: "✅", label: "Todo" },
+  habits: { icon: "🔁", label: "Habits" },
   news: { icon: "📰", label: "News" },
 };
 
@@ -16,6 +18,7 @@ const FALLBACK_SKILLS = [
   { id: "expense_tracking", name: "Expenses", ready: true },
   { id: "reminders", name: "Reminders", ready: true },
   { id: "todo", name: "Todo", ready: true },
+  { id: "habits", name: "Habits", ready: true },
   { id: "news", name: "News", ready: true },
 ];
 
@@ -41,6 +44,7 @@ export default function App() {
   function renderSkill() {
     if (skillId === "reminders") return <RemindersDashboard key={boardKey} onError={setError} />;
     if (skillId === "todo") return <TodoDashboard key={boardKey} onError={setError} />;
+    if (skillId === "habits") return <HabitsDashboard key={boardKey} onError={setError} />;
     if (skillId === "news") return <NewsDashboard key={boardKey} onError={setError} />;
     return <ExpenseDashboard key={boardKey} onError={setError} />;
   }

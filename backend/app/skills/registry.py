@@ -10,6 +10,7 @@ _ALIASES = {
     "todos": "todo",
     "task": "todo",
     "tasks": "todo",
+    "habit": "habits",
 }
 
 
@@ -34,10 +35,11 @@ def load_skills() -> None:
     if _LOADED:
         return
     from app.skills.expense_tracking.skill import expense_tracking_skill
+    from app.skills.habits.skill import habits_skill
     from app.skills.news.skill import news_skill
     from app.skills.reminders.skill import reminders_skill
     from app.skills.todo.skill import todo_skill
 
-    for skill in (expense_tracking_skill, reminders_skill, todo_skill, news_skill):
+    for skill in (expense_tracking_skill, reminders_skill, todo_skill, habits_skill, news_skill):
         register(skill)
     _LOADED = True

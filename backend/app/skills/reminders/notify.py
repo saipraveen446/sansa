@@ -37,7 +37,7 @@ def default_telegram_user_id(stored: str | None) -> str:
     return stored or "web"
 
 
-async def send_telegram(text: str, user_id: str | None = None) -> bool:
+async def send_telegram(text: str, user_id: str | None = None, reply_markup=None) -> bool:
     application = _get_bot()
     bot = application.bot if application else None
     if bot is None:
@@ -47,7 +47,7 @@ async def send_telegram(text: str, user_id: str | None = None) -> bool:
     if not chat_id:
         logger.warning("No Telegram chat id for reminder notification")
         return False
-    await bot.send_message(chat_id=chat_id, text=text, parse_mode="HTML")
+    await bot.send_message(chat_id=chat_id, text=text, parse_mode="HTML", reply_markup=reply_markup)
     return True
 
 

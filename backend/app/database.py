@@ -38,6 +38,8 @@ async def init_db() -> None:
         await connection.run_sync(Base.metadata.create_all)
         await connection.execute(text("ALTER TABLE expenses ALTER COLUMN category TYPE VARCHAR(128)"))
         await connection.execute(text("ALTER TABLE reminders ADD COLUMN IF NOT EXISTS pre_notified_at TIMESTAMPTZ"))
+        await connection.execute(text("ALTER TABLE habits ADD COLUMN IF NOT EXISTS remind_at TIME"))
+        await connection.execute(text("ALTER TABLE habits ADD COLUMN IF NOT EXISTS last_nudged_on DATE"))
         for table in ("expenses", "reminders", "todos"):
             await connection.execute(text(f"ALTER TABLE {table} ADD COLUMN IF NOT EXISTS source VARCHAR(16) NOT NULL DEFAULT 'web'"))
             await connection.execute(

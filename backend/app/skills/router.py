@@ -16,6 +16,8 @@ _PREFIXES = {
     "todos": "todo",
     "task": "todo",
     "tasks": "todo",
+    "habit": "habits",
+    "habits": "habits",
 }
 
 _COMMAND_WORDS = set(_PREFIXES)
@@ -88,6 +90,7 @@ async def _classify_with_llm(text: str) -> Skill | None:
             "If the message is money or a shop, use expense_tracking. "
             "If it is remember/alert later, use reminders. "
             "If it is a task to complete, use todo. "
+            "If it is a recurring daily habit, a streak, or checking off a routine, use habits. "
             "If it asks for headlines, use news."
         ),
         text,

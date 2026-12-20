@@ -2,6 +2,7 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
 from app.skills.expense_tracking.routes import router as expenses_router
+from app.skills.habits.routes import router as habits_router
 from app.skills.news.routes import router as news_router
 from app.skills.registry import all_skills, get_skill
 from app.skills.reminders.routes import router as reminders_router
@@ -12,6 +13,7 @@ router = APIRouter()
 router.include_router(expenses_router)
 router.include_router(reminders_router)
 router.include_router(todo_router)
+router.include_router(habits_router)
 router.include_router(news_router)
 
 

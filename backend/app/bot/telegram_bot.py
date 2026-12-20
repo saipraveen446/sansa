@@ -16,6 +16,7 @@ _AWAITING_SKILL = {
     "expense_add": "expense_tracking",
     "reminder_add": "reminders",
     "todo_add": "todo",
+    "habit_add": "habits",
 }
 
 
@@ -134,6 +135,10 @@ async def capture_message(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
         skill_id = "reminders" if awaiting == "reminder_delete" else "todo"
         action = f"delete {text}"
         await _dispatch(update, context, action, preferred=skill_id)
+        return
+    if awaiting == "habit_add":
+        # A bare name like "meditate" would otherwise be routed by keywords/LLM.
+        await _dispatch(update, context, f"habit add {text}", preferred="habits")
         return
     if awaiting in _AWAITING_SKILL:
         await _dispatch(update, context, text, preferred=_AWAITING_SKILL[awaiting])

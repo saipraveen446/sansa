@@ -123,3 +123,71 @@ export function fetchNews(topic = "tech", day, refresh = false) {
   if (refresh) params.set("refresh", "true");
   return apiFetch(`/news?${params}`);
 }
+
+export function fetchHabits(includeArchived = false) {
+  return apiFetch(`/habits?include_archived=${includeArchived}`);
+}
+
+export function fetchHabitStats(period = "week") {
+  return apiFetch(`/habits/stats?period=${period}`);
+}
+
+export function addHabit(payload) {
+  return apiFetch("/habits", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+}
+
+export function updateHabit(id, payload) {
+  return apiFetch(`/habits/${id}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+}
+
+export function checkHabit(id, day, done = true) {
+  return apiFetch(`/habits/${id}/check`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ day, done }),
+  });
+}
+
+export function deleteHabit(id) {
+  return apiFetch(`/habits/${id}`, { method: "DELETE" });
+}
+
+export function setDayScore(day, productivityScore) {
+  return apiFetch(`/habits/days/${day}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ productivity_score: productivityScore }),
+  });
+}
+
+export function fetchHabitReport(month) {
+  return apiFetch(`/habits/reports${month ? `?month=${month}` : ""}`);
+}
+
+export function saveHabitReview(kind, periodStart, fields) {
+  return apiFetch("/habits/reviews", {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ kind, period_start: periodStart, fields }),
+  });
+}
+
+export function fetchHabitBoard(view = "week", day) {
+  return apiFetch(`/habits/board?view=${view}${day ? `&day=${day}` : ""}`);
+}
+
+export function saveHabitNote(id, day, note) {
+  return apiFetch(`/habits/${id}/notes/${day}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ note }),
+  });
+}
